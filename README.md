@@ -67,7 +67,7 @@ The following statistics are reported as of July 2026. The current KG was constr
   Its extensive temporal coverage and expert-curated semantic contents supports the exploration of mathematical knowledge across generations of scholarship, e.g., identifying connections beyond citation and tracing conceptual lineages across (_sub_)fields. See our [paper](https://arxiv.org/abs/2609.00969) for examples of these use cases.
 
 - **SPARQL Query Interface**  
-  A public SPARQL endpoint (temporarily at [SPARQL endpoint url](http://212.227.170.235:8890/sparql)) for directly executing queries over the KG.
+  A public SPARQL endpoint (temporarily at [SPARQL endpoint url](http://212.227.170.235:8890/sparql)) for directly executing queries over the KG. **UPDATE:** _The endpoint is currently undermaintenance._
   
 ## Data Construction and Validation
 
