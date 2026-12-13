@@ -16,19 +16,16 @@ A large-scale, historically comprehensive knowledge graph (KG) constructed from 
   - [Data Harvesting](#data-harvesting)
   - [RDF Construction](#rdf-construction)
   - [RDF Triple Store Setup](#rdf-triple-store-setup)
-- [Repository Structure](#repository-structure)
 - [License](#license)
 - [Contact and Maintenance](#contact-and-maintenance)
 
 ## Ontology and Metadata Descriptions
 
-We provides machine-readable ontology and dataset metadata descriptions for zbMATH Open KG:
-
-- [zbMATH Open Ontology (OWL)](./data/zbmath-kg-ontology.ttl)
-- [DCAT + VoID + PROV-O Description](./data/zbmath-kg-metadata-fair.ttl) — A DCAT + VoID dataset metadata file enriched with PROV-O provenance and full ETL pipeline documentation
+- [zbMATH Open Ontology (OWL)](./zbmath-kg-ontology.ttl)
+- [DCAT + VoID + PROV-O Description](./data/zbmath-kg-dcat-void-prov.ttl)
 
 ## Key Statistics
-- **Temporal Span**: 1763~2025. See ([`src/retrieval-tasks/year-count.tsv`](./src/retrieval-tasks/year-count.tsv)) for the per-year distribution.  
+- **Temporal Span**: 1763~2025 
 - **Triples**: 159M+
 - **Distinct Entities**: 36M+
 - **Publications**: 4M+
@@ -43,7 +40,7 @@ We provides machine-readable ontology and dataset metadata descriptions for zbMA
 ## Key Features
 
 - **RDF-Based Semantic Knowledge Graph**  
-  Compliant with RDF and Semantic Web standards, the zbMATH Open KG is built entirely from RDF triples using widely adopted ontologies and vocabularies (e.g., ``schema:, dcterms:, skos:, cito:``), supporting semantic interoperability and adheres to Linked Open Data principles. The full RDF dumps will be published on [**Zenodo**](http://zenodo) after the anonymous review period concludes. A sample of 200 records is available here: [`data/subset-200.ttl`](./data/subset-200-v2.ttl). 
+  Compliant with RDF and Semantic Web standards, the zbMATH Open KG is built entirely from RDF triples using widely adopted ontologies and vocabularies (e.g., ``schema:, dcterms:, skos:, cito:``), supporting semantic interoperability and adheres to Linked Open Data principles. The full RDF dumps will be published on [**Zenodo**](http://zenodo) after the anonymous review period concludes. A sample of 200 records is available here: [`subset-200.ttl`](./subset-200-v2.ttl). 
 
 - **Expert-Curated, High-Quality Mathematical Metadata**  
   In addition to standard bibliographic metadata, it incorporates annotated mathematical publications with expert-curated reviews and keywords, disambiguated authors, and *Mathematics Subject Classification* (MSC) codes — a fine-grained ontology for math subject classification.
@@ -51,11 +48,6 @@ We provides machine-readable ontology and dataset metadata descriptions for zbMA
 - **Historically-Grounded Scholarly Discovery and Exploration**  
   Its comprehensive and long-term coverage enable long-range intellectual analysis such as historically-grounded retrieval tasks e.g., identifying overlooked precursors and tracing conceptual lineages across (_sub_)disciplines.
 
-- **SPARQL Query Interface**  
-  A SPARQL endpoint (temporarily at [**SPARQL endpoint url**](http://212.227.170.235:8890/sparql)) for directly executing queries over the KG.
-  
-- **Linked Data Integration**  
-Cross-links with external URLs and persistent identifiers (e.g., DOI).
   
 ## Construction and Setup
 
@@ -80,7 +72,7 @@ For bulk download (via _sickle_), refers to: [zbMATHOpen Harvester](https://gith
 
 ### RDF Construction
 
-Using raw `.jsonl` zbMATH data obtained from the API (see example: [`data/subset-200.jsonl`](./data/subset-200.jsonl)), run the following commands to automatically generate the RDF KG:
+Using raw `.jsonl` zbMATH data obtained from the API (see example: [`subset-200.jsonl`](./subset-200.jsonl)), run the following commands to automatically generate the RDF KG:
 
 ```bash
 # Option 1: Run the Python script
@@ -95,7 +87,7 @@ run-convert.sh
 
 We provide example using [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/) as the RDF triple store for the KG. Fuseki provides a lightweight SPARQL server to host and query your knowledge graph. The example setup is provided in [`front/`](./front). 
 
-We provide a sample subset of the zbMATH Open KG data you can use here: [`data/subset-200.ttl`](./data/subset-200-v2.ttl). Before running the example, ensure this initial data file is located in the same folder as the `docker-compose.yml` file. If not, update the volume mapping in [`front/docker-compose.yml`](./front/docker-compose.yml) accordingly:
+We provide a sample subset of the zbMATH Open KG data you can use here: [`subset-200.ttl`](./subset-200-v2.ttl). Before running the example, ensure this initial data file is located in the same folder as the `docker-compose.yml` file. If not, update the volume mapping in [`front/docker-compose.yml`](./front/docker-compose.yml) accordingly:
 
 ```yaml
 - ./subset-200-v2.ttl:/data.ttl
@@ -111,16 +103,6 @@ This will launch Fuseki on port 3030 and load the initial data via [`fuseki-entr
 Your SPARQL endpoint URL will be available at: `http://localhost:3030/dataset/sparql`
 
 For Virtuoso setup, see the [`zb-virtuoso`](./zb-virtuoso) directory.
-
-## Repository Structure
-
-- [`data/`](./data) – `.jsonl` raw data and `.ttl` RDF KG (subset), ontology files (`.ttl`), etc.
-- [`front/`](./front) – Fuseki triple store setup for serving the RDF subset (example only — SPARQL endpoint runs on Virtuoso for scalability)
-- [`src/`](./src) – Source code for KG construction (data harvest, statistics calculation, RDF transformation, etc).
-- [`src/retrieval-tasks/`](./src/retrieval-tasks/) – Source code and SPARQL queries for historically-grounded scholarly exploration and discovery.
-- [`use-case/`](./use-case) – Use case-specific results and visualizations
-- [`run-convert.sh`](./run-convert.sh) – Shell script to convert raw data into RDF format
-- [`README.md`](./README.md) – Project documentation
 
 
 ## License
